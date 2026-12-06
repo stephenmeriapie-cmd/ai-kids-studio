@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Kids Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101426;
+  color:white;
+}
+header{
+  padding:22px;
+  background:#1b2340;
+  text-align:center;
+}
+header h1{margin:0;color:#ffd166}
+main{
+  max-width:700px;
+  margin:25px auto;
+  padding:18px;
+}
+.card{
+  background:#1b2340;
+  padding:20px;
+  border-radius:16px;
+  margin-bottom:18px;
+}
+label{
+  display:block;
+  margin:15px 0 8px;
+  font-weight:bold;
+}
+textarea,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #566080;
+  border-radius:9px;
+  background:#101426;
+  color:white;
+  font-size:16px;
+}
+textarea{min-height:150px;resize:vertical}
+button{
+  width:100%;
+  padding:15px;
+  margin-top:18px;
+  border:0;
+  border-radius:10px;
+  background:#ffd166;
+  color:#171717;
+  font-size:17px;
+  font-weight:bold;
+}
+.scene{
+  background:#293252;
+  padding:14px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.small{color:#b9c3df;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎬 AI Kids Studio</h1>
+  <p>Create magical children's stories</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>✨ Create a new video</h2>
+
+    <label for="story">Write your story or song idea</label>
+    <textarea id="story"
+      placeholder="Example: A little lion learns how to share with his friends..."></textarea>
+
+    <label for="language">Video language</label>
+    <select id="language">
+      <option>English</option>
+      <option>Kiswahili</option>
+      <option>English and Kiswahili</option>
+    </select>
+
+    <label for="style">Animation style</label>
+    <select id="style">
+      <option>3D Cartoon</option>
+      <option>3D Storybook</option>
+      <option>Educational Cartoon</option>
+    </select>
+
+    <label for="duration">Target video length</label>
+    <select id="duration">
+      <option value="5">5 minutes</option>
+    </select>
+
+    <button onclick="createStoryboard()">
+      Create Storyboard
+    </button>
+  </div>
+
+  <div class="card" id="results">
+    <h2>🎥 Your storyboard</h2>
+    <p class="small">
+      Your planned video scenes will appear here.
+    </p>
+  </div>
+</main>
+
+<script>
+function createStoryboard(){
+  const story=document.getElementById("story").value.trim();
+  const language=document.getElementById("language").value;
+  const style=document.getElementById("style").value;
+  const results=document.getElementById("results");
+
+  if(!story){
+    alert("Please write a story first.");
+    return;
+  }
+
+  const scenes=[
+    "Opening scene and introduction",
+    "Meet the main characters",
+    "The adventure begins",
+    "The main challenge",
+    "The big moment",
+    "A happy ending"
+  ];
+
+  results.innerHTML="<h2>🎥 Your storyboard</h2>"+
+    "<p><b>Language:</b> "+language+"</p>"+
+    "<p><b>Style:</b> "+style+"</p>"+
+    "<p><b>Target length:</b> 5 minutes</p>";
+
+  scenes.forEach((scene,i)=>{
+    const item=document.createElement("div");
+    item.className="scene";
+    const title=document.createElement("h3");
+    title.textContent="Scene "+(i+1);
+    const description=document.createElement("p");
+    description.textContent=scene;
+    item.append(title,description);
+    results.appendChild(item);
+  });
+
+  const note=document.createElement("p");
+  note.className="small";
+  note.textContent="Storyboard preview created. AI animation and audio generation will be connected in a later development step.";
+  results.appendChild(note);
+}
+</script>
+
+</body>
+</html>
